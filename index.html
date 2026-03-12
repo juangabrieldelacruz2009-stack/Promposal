@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Promposal ❤️</title>
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#c79ad8;
+font-family:Arial;
+}
+
+.container{
+position:relative;
+width:1000px;
+}
+
+.container img{
+width:100%;
+display:block;
+}
+
+
+.yesBox{
+position:absolute;
+bottom:105px;
+left:227px;
+width:100px;
+height:100px;
+background:transparent;
+border:none;
+font-size:20px;
+border-radius:10px;
+cursor:pointer;
+}
+
+
+.noBox{
+position:absolute;
+bottom:105px;
+right:260px;
+width:100px;
+height:100px;
+background:transparent;
+border:none;
+font-size:20px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.result{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#c79ad8;
+justify-content:center;
+align-items:center;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.result img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<img src="proposal.png">
+
+<button class="yesBox" onclick="yes()"></button>
+<button class="noBox" onclick="no()"></button>
+
+</div>
+
+<div id="yesScreen" class="result">
+<img src="yes.png">
+</div>
+
+<script>
+
+let music = document.getElementById("music");
+
+
+document.addEventListener("click", function startMusic(){
+music.play();
+document.removeEventListener("click", startMusic);
+});
+
+function yes(){
+document.getElementById("yesScreen").style.display="flex";
+}
+
+function no(){
+
+let sure = confirm("Are you sure? 😢");
+
+if(sure){
+alert("Hmm... try again 😌");
+}
+
+}
+
+</script>
+</body>
+</html>
