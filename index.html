@@ -101,6 +101,20 @@ object-fit:contain;
 
 <div id="yesScreen" class="result">
 <img src="yes.png">
+<br><br>
+
+<button onclick="goBack()" style="
+padding:12px 25px;
+font-size:20px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:white;">
+Back
+</button>
+
+</div>
+
 </div>
 
 <script>
@@ -115,6 +129,10 @@ document.removeEventListener("click", startMusic);
 
 function yes(){
 document.getElementById("yesScreen").style.display="flex";
+}
+
+function goBack(){
+document.getElementById("yesScreen").style.display="none";
 }
 
 function no(){
